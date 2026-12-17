@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coffee Lunar</title>
+<meta name="description" content="A minimal, award-style website concept for Coffee Lunar, a specialty café on Yonge Street in Toronto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:wght@700;800&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#eeece8;--ink:#151413;--grey:#8a857d;--line:#cfcbc4;--night:#151413;--moon:#eeece8}
+*{box-sizing:border-box;min-width:0}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+h2,h3{font-weight:300;line-height:1.04;letter-spacing:-.015em}
+.label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border:1px solid currentColor;border-radius:99px;text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;transition:background .6s cubic-bezier(.16,1,.3,1),color .6s cubic-bezier(.16,1,.3,1)}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.pad{padding-inline:clamp(20px,6vw,96px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:28px;padding:22px clamp(20px,4vw,56px);color:#fff;mix-blend-mode:difference;border:1px solid transparent;border-radius:0;transition:inset .8s cubic-bezier(.16,1,.3,1),padding .8s cubic-bezier(.16,1,.3,1),border-radius .8s cubic-bezier(.16,1,.3,1),background-color .6s cubic-bezier(.16,1,.3,1),border-color .6s cubic-bezier(.16,1,.3,1)}
+nav.glass{inset:14px max(12px,calc(50% - 400px)) auto;padding:8px 8px 8px 22px;border-radius:99px;mix-blend-mode:normal;background-color:rgba(21,20,19,.32);border-color:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 10px 40px rgba(0,0,0,.12)}
+nav.glass .btn{border-color:rgba(255,255,255,.5)}
+nav .mark{width:22px;height:22px}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:13px;letter-spacing:.06em}
+nav ul a{position:relative;text-decoration:none;opacity:.6;transition:opacity .6s cubic-bezier(.16,1,.3,1)}
+nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+nav ul a:hover,nav ul a.on{opacity:1}
+nav ul a.on::after{transform:scaleX(1)}
+nav .mark path{fill:transparent;transition:fill .6s cubic-bezier(.16,1,.3,1)}
+nav a:hover .mark path,nav a:focus-visible .mark path,nav a:active .mark path{fill:currentColor}
+nav a:focus-visible{outline:1px solid currentColor;outline-offset:6px;border-radius:4px}
+nav .btn{margin-left:auto;min-height:38px;border-color:#fff}
+nav .btn:hover{background:#fff;color:#000}
+@media(max-width:640px){nav ul{display:none}}
+</style>
+<nav>
+  <a href="#top" aria-label="Coffee Lunar, back to top"><svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M13 2.5A9.6 9.6 0 1 1 2.5 13 8 8 0 0 0 13 2.5Z"/></svg></a>
+  <ul><li><a href="#menu">Menu</a></li><li><a href="#space">Space</a></li><li><a href="#visit">Visit</a></li></ul>
+  <a class="btn" href="https://coffeelunar.com">Order</a>
+</nav>
+
+<style>
+#moonrise{position:relative;height:340vh}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--paper)}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.word{position:absolute;top:50%;left:50%;will-change:transform}
+.word img{height:var(--wh,80px);width:auto}
+.cue{position:absolute;left:50%;bottom:30px;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.cue i{width:1px;height:42px;background:var(--ink);transform-origin:top;animation:drop 2.4s cubic-bezier(.16,1,.3,1) infinite}
+@keyframes drop{0%{transform:scaleY(0)}50%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.ring path.o{fill:none;stroke:#151413;stroke-opacity:.55;stroke-width:1}
+.ring text{font:500 10.5px "Work Sans",sans-serif;letter-spacing:.34em;fill:#151413;fill-opacity:.72}
+.ring .orb{fill:#151413}
+.endL,.endR{position:absolute;top:0;color:var(--paper);pointer-events:none}
+.endL{left:clamp(20px,6vw,96px)}
+.endR{right:clamp(20px,6vw,96px);max-width:300px}
+.endL .label{color:#bdb7ad;margin-bottom:16px}
+.endL h1{font-weight:300;line-height:1}
+.endL .a{display:block;font-size:clamp(28px,2.8vw,50px);letter-spacing:-.03em}
+.endL .b{display:block;font:italic 400 clamp(52px,5.8vw,112px)/.95 "Instrument Serif",Georgia,serif;letter-spacing:-.025em;padding-left:.5em}
+.endL .b>div{padding:0 .14em .16em 0;margin-bottom:-.16em}
+.endR p{font-size:15px;line-height:1.55;color:#d7d2c9}
+.endR .row{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.endR .btn{border-color:rgba(238,236,232,.55)}
+.endR .btn:hover{background:var(--paper);color:var(--ink)}
+.endR .btn.fill{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.endR .btn.fill:hover{background:transparent;color:var(--paper)}
+.endL.on,.endR.on{pointer-events:auto}
+@media(max-aspect-ratio:17/20){.endR{left:20px;right:20px;max-width:none}.endR p{font-size:14px}.endR .row{margin-top:14px}.ring{display:none}}
+#cut{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.load{position:absolute;right:clamp(20px,4vw,56px);bottom:30px;font-size:12px;letter-spacing:.18em;color:var(--grey);font-variant-numeric:tabular-nums}
+</style>
+<section id="moonrise">
+  <div class="stage" id="top">
+    <canvas id="cv" role="img" aria-label="The crescent from the Coffee Lunar logo waxes into a full moon, then opens into a film of milk pouring into espresso and forming crescent latte art"></canvas>
+    <div class="word" id="wA"><img src="a/logo_coffee.png" alt="Coffee"></div>
+    <div class="word" id="wB"><img src="a/logo_lunar.png" alt="Lunar"></div>
+    <div class="cue" id="cue"><span class="label">Scroll</span><i></i></div>
+    <svg class="ring" id="ringB" aria-hidden="true"><path class="o" pathLength="1"/><g class="orb"><path d="M13 2.5A9.6 9.6 0 1 1 2.5 13 8 8 0 0 0 13 2.5Z"/></g></svg>
+    <canvas id="cut" aria-hidden="true"></canvas>
+    <svg class="ring" id="ringF" aria-hidden="true"><defs><path id="arcF"/></defs><path class="o" pathLength="1"/><text dy="22"><textPath href="#arcF" startOffset="50%" text-anchor="middle">SPECIALTY DRINKS &amp; DESSERTS · ROSEDALE · NORTH YORK · TORONTO</textPath></text><g class="orb"><path d="M13 2.5A9.6 9.6 0 1 1 2.5 13 8 8 0 0 0 13 2.5Z"/></g></svg>
+    <div class="endL" id="endL"><p class="label split">Coffee Lunar · Toronto</p><h1><span class="a split">A little moon</span><span class="b split">in every cup.</span></h1></div>
+
+    <div class="load" id="load"></div>
+  </div>
+</section>
+
+<style>
+.about{position:relative;padding:clamp(110px,16vw,220px) clamp(20px,6vw,96px) clamp(90px,12vw,170px);overflow:hidden}
+.ab-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);pointer-events:none}
+.ab-grid i{border-left:1px solid #dcd8d1}
+.ab-grid i:first-child{border-left:0}
+.ab-kick{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;font:700 13px/1 "Montserrat",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:clamp(36px,5vw,64px)}
+.ab-kick svg{width:16px;height:16px}
+.ab-text{position:relative;max-width:1180px;margin:0 auto;text-align:center;font:800 clamp(30px,5.1vw,88px)/1.02 "Montserrat",sans-serif;letter-spacing:-.035em;text-transform:uppercase;color:#cfcac1}
+.ab-text .w{display:inline}
+.pill{display:inline-block;position:relative;height:.8em;vertical-align:-.06em;margin:0 .08em}
+.pill img{position:absolute;left:50%;bottom:0;translate:-50% 0;max-width:none}
+.pill.drink{width:1.7em;border-radius:99px;background:#fff}
+.pill.drink img{height:1.22em;bottom:-.02em}
+.pill.bean{width:auto}
+.pill.bean img{position:relative;left:0;bottom:auto;translate:none;height:.95em;margin-top:-.07em;rotate:-14deg}
+.pill.moon{width:.86em;height:.86em;border-radius:50%;overflow:hidden;vertical-align:-.1em}
+.pill.moon img{width:100%;height:100%;object-fit:cover;bottom:0}
+.ab-stats{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1000px;margin:clamp(70px,9vw,130px) auto 0;text-align:center}
+.ab-line{position:absolute;left:16.66%;right:16.66%;top:21px;height:2px;width:66.66%;overflow:visible}
+.ab-line line{stroke:var(--ink);stroke-width:1;stroke-opacity:.35}
+.stat .ic{position:relative;width:44px;height:44px;margin:0 auto 22px;border-radius:50%;background:var(--paper);display:grid;place-items:center;border:1px solid #cfcac1}
+.stat .ic svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.stat b{display:block;font:italic 400 clamp(64px,7.5vw,120px)/.9 "Instrument Serif",Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat span{display:block;margin-top:14px;font:700 12px/1.4 "Montserrat",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.stat small{display:block;margin-top:6px;font-size:13px;color:var(--grey)}
+@media(max-width:760px){.ab-grid{grid-template-columns:repeat(3,1fr)}.stat small{display:none}.stat span{font-size:10px}}
+</style>
+<section class="about" id="about">
+  <div class="ab-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="ab-kick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 2.5A9.6 9.6 0 1 1 2.5 13 8 8 0 0 0 13 2.5Z"/></svg>About Coffee Lunar</p>
+  <h2 class="ab-text" id="abText">At Coffee Lunar, every cup <span class="pill drink"><img src="a/d/cream.webp" alt="Cream Drop"></span> is a quiet ritual — slow espresso, <span class="pill bean"><img src="a/beanpill.webp" alt="A roasted coffee bean"></span> housemade syrups and a little moon <span class="pill moon"><img src="a/moonpill.webp" alt="Crescent-moon latte art"></span> in every pour, day in, day out.</h2>
+  <div class="ab-stats" id="abStats">
+    <svg class="ab-line" aria-hidden="true" preserveAspectRatio="none"><line x1="0" y1="1" x2="100%" y2="1" pathLength="1"/></svg>
+    <div class="stat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2.5A9.6 9.6 0 1 1 2.5 13 8 8 0 0 0 13 2.5Z"/></svg></div><b data-n="2">2</b><span>Cafés on Yonge Street</span><small>Rosedale &amp; North York</small></div>
+    <div class="stat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 4h12l-1.6 15.2a1 1 0 0 1-1 .8H8.6a1 1 0 0 1-1-.8Z"/><path d="M6.6 9.5h10.8"/></svg></div><b data-n="6">6</b><span>Signature drinks</span><small>From Cream Drop to Cascara Tonic</small></div>
+    <div class="stat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3.5 18.5 12 4.5l8.5 14ZM7.2 13.5h9.6"/></svg></div><b data-n="3">3</b><span>Housemade sandwiches</span><small>Jambon, egg-tato &amp; avocado</small></div>
+  </div>
+</section>
+
+<style>
+#menu{position:relative;height:550vh}
+.sp-pin{position:sticky;top:0;height:100vh;padding:6px}
+.sp{position:relative;height:100%;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse 70% 60% at 50% 42%,#f7f4ef 0%,#e6e1d9 55%,#d2ccc2 100%);color:var(--ink)}
+.sp-kick{position:absolute;left:clamp(20px,4vw,56px);top:clamp(80px,12vh,110px);color:#6f6a63;z-index:3}
+.sp-word{position:absolute;left:0;right:0;top:57%;translate:0 -50%;text-align:center;font:italic 400 clamp(64px,21vw,380px)/.8 "Instrument Serif",Georgia,serif;letter-spacing:-.035em;color:var(--ink);white-space:nowrap;pointer-events:none;user-select:none}
+.sp-item{position:absolute;left:0;top:0;width:var(--iw);display:flex;flex-direction:column;align-items:center;will-change:transform;z-index:2}
+.sp-item img{width:100%;height:auto}
+.sp-item::after{content:"";position:absolute;left:8%;right:8%;bottom:-7%;height:16%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(70,52,34,.32),rgba(70,52,34,0))}
+.sp-name{position:absolute;left:0;top:0;z-index:4;isolation:isolate;padding:10px 28px;pointer-events:none;white-space:nowrap;will-change:transform,opacity}
+.sp-name::before{content:"";position:absolute;inset:-70% -18%;z-index:-1;background:var(--halo);background-size:300% 100%;-webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent);mask-image:radial-gradient(closest-side,#000 30%,transparent);opacity:.85;animation:halo 7s ease-in-out infinite alternate}
+@keyframes halo{from{background-position:0% 50%}to{background-position:100% 50%}}
+.sp-name span{display:block;font:700 clamp(15px,1.7vw,26px)/1 "Montserrat",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;text-shadow:0 1px 14px rgba(40,30,20,.35),0 0 2px rgba(40,30,20,.25)}
+.sp-info{position:absolute;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);bottom:clamp(20px,4vh,44px);display:flex;align-items:flex-end;justify-content:space-between;gap:24px;z-index:3}
+.sp-desc{max-width:420px;overflow:hidden}
+.sp-desc p{font-size:15px;line-height:1.5;color:#3f3b37}
+.sp-desc .label{margin-top:10px;color:#6f6a63}
+.sp-count{display:flex;align-items:center;gap:14px;font:500 13px "Work Sans";letter-spacing:.16em;color:var(--ink);font-variant-numeric:tabular-nums}
+.sp-count svg{width:22px;height:22px}
+.sp-info .btn{border-color:var(--ink)}
+.sp-right{display:flex;align-items:center;gap:24px;flex:none}
+@media(max-width:760px){.sp-info{flex-direction:column;align-items:flex-start}.sp-right{width:100%;justify-content:space-between}.sp-word{top:52%}}
+</style>
+<section id="menu">
+  <div class="sp-pin">
+    <div class="sp" role="region" aria-label="Signature drinks">
+      <p class="label sp-kick">Signature drinks · scroll to turn</p>
+      <div class="sp-word" aria-hidden="true">Signatures</div>
+      <div id="wheel"></div>
+      <div class="sp-name" id="spName" aria-hidden="true"><span></span></div>
+      <div class="sp-info">
+        <div class="sp-desc" aria-live="polite"><div id="spText"><p></p><p class="label"></p></div></div>
+        <div class="sp-right"><div class="sp-count"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="mc"><circle cx="12" cy="12" r="10"/></clipPath></defs><circle cx="12" cy="12" r="10" fill="currentColor"/><circle id="phase" cx="12" cy="12" r="10.6" fill="#d6d0c6" clip-path="url(#mc)"/><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span id="spNum">01 / 06</span></div><a class="btn" href="https://coffeelunar.com">Order</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#food{position:relative;height:520vh}
+.fd-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;align-content:center;grid-template-columns:minmax(0,1.7fr) minmax(0,.8fr);gap:clamp(24px,4vw,72px);align-items:center;padding:clamp(84px,11vh,120px) clamp(20px,5vw,80px) clamp(12px,2vh,24px)}
+.fd-kick{display:flex;align-items:center;gap:10px;font:700 12px/1 "Montserrat",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:clamp(14px,2.4vh,28px)}
+.fd-kick svg{width:14px;height:14px}
+.fd-list{position:relative;list-style:none;margin:0;padding:0 0 0 clamp(26px,2.4vw,40px)}
+.fd-row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:baseline;cursor:pointer;padding-block:clamp(3px,1.1vh,12px)}
+.fd-row h3{white-space:nowrap;font:800 clamp(22px,2.7vw,52px)/1.06 "Montserrat",sans-serif;letter-spacing:-.035em;text-transform:uppercase;color:#d9d4cb;transition:color .6s cubic-bezier(.16,1,.3,1)}
+.fd-row .pr{font:italic 400 clamp(18px,1.9vw,30px)/1 "Instrument Serif",Georgia,serif;color:#d9d4cb;white-space:nowrap;transition:color .6s cubic-bezier(.16,1,.3,1)}
+.fd-row .more{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.16,1,.3,1)}
+.fd-row .more>div{overflow:hidden}
+.fd-row .more p{font-size:clamp(13px,1vw,15px);line-height:1.5;color:#5a5650;max-width:52ch;padding:8px 0 12px}
+.fd-row:hover h3{color:#b9b3a9}
+.fd-row.on h3,.fd-row.on .pr{color:var(--ink)}
+.fd-row.on .more{grid-template-rows:1fr}
+.fd-mark{position:absolute;left:0;top:0;width:18px;height:18px;color:var(--ink);transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.fd-stage{position:relative;justify-self:center;width:min(100%,68vh,560px);aspect-ratio:1}
+.fd-moon{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 38% 32%,#f8f6f2 0%,#e7e2da 48%,#d3cdc3 100%);box-shadow:inset -18px -22px 60px rgba(80,64,46,.12)}
+.fd-moon img{grid-area:1/1;width:var(--fw,72%);height:auto;filter:drop-shadow(0 26px 26px rgba(70,52,34,.25))}
+.fd-tag{position:absolute;left:50%;top:-8px;translate:-50% -100%;display:flex;gap:8px;white-space:nowrap}
+.fd-tag span{font:700 11px/1 "Montserrat",sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:9px 14px;border-radius:99px;border:1px solid #cfcac1;color:var(--ink);background:var(--paper)}
+.fd-tag span.alt{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@media(max-width:860px){
+  .fd-pin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:start;gap:14px;padding-top:108px}
+  .fd-stage{order:-1;width:min(56vw,34vh);margin-top:26px}
+  .fd-row h3{font-size:clamp(14px,4.3vw,24px);white-space:normal}
+  .fd-row .pr{font-size:17px}
+  .fd-row{padding-block:clamp(2px,.5vh,5px)}
+  .fd-kick{margin-bottom:8px}
+}
+</style>
+<section id="food" aria-label="Food menu">
+  <div class="fd-pin">
+    <div>
+      <p class="fd-kick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 2.5A9.6 9.6 0 1 1 2.5 13 8 8 0 0 0 13 2.5Z"/></svg>From the kitchen · food menu</p>
+      <ol class="fd-list" id="fdList"><svg class="fd-mark" id="fdMark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 2.5A9.6 9.6 0 1 1 2.5 13 8 8 0 0 0 13 2.5Z"/></svg></ol>
+    </div>
+    <div class="fd-stage"><div class="fd-tag" id="fdTag"></div><div class="fd-moon" id="fdMoon"></div></div>
+  </div>
+</section>
+
+<style>
+#space{padding-block:clamp(40px,5vw,80px) clamp(100px,14vw,200px)}
+#space h2{font-size:clamp(44px,6vw,96px);margin:24px 0 clamp(36px,5vw,64px)}
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(10px,1.4vw,22px)}
+.gal figure{margin:0;overflow:hidden}
+.gal img{width:100%;height:100%;object-fit:cover}
+.g1{grid-column:1/8;grid-row:1/3;aspect-ratio:1}
+.g2{grid-column:8/13;aspect-ratio:4/3}
+.g3{grid-column:8/13;aspect-ratio:4/3}
+.g4{grid-column:3/8;aspect-ratio:1}
+.g5{grid-column:8/12;aspect-ratio:4/5}
+@media(max-width:760px){.g1,.g2,.g3,.g4,.g5{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}}
+</style>
+<section id="space" class="pad">
+  <p class="label rise">The space</p>
+  <h2 class="split">Concrete, oak, and quiet light.</h2>
+  <div class="gal">
+    <figure class="g1"><img class="reveal" src="a/space.webp" alt="Concrete planter with an olive tree, oak shelving and warm cove lighting" loading="lazy"></figure>
+    <figure class="g2"><img class="reveal" src="a/bar.webp" alt="The espresso bar: a Slayer espresso machine and grinders under pendant lights" loading="lazy"></figure>
+    <figure class="g3"><img class="reveal" src="a/seat.webp" alt="Cream upholstered benches and steel side tables in low light" loading="lazy"></figure>
+    <figure class="g4"><img class="reveal" src="a/merch.webp" alt="Grey Lunar quarter-zips and a black tote with the crescent logo on an oak rail" loading="lazy"></figure>
+    <figure class="g5"><img class="reveal" src="a/iced.webp" alt="Espresso pouring into an iced latte cup with the crescent moon label" loading="lazy"></figure>
+  </div>
+</section>
+
+<style>
+#visit{border-top:1px solid var(--line);padding-block:clamp(100px,14vw,200px)}
+#visit h2{font-size:clamp(44px,6vw,96px);margin:24px 0 clamp(36px,5vw,64px)}
+.locs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(40px,6vw,96px)}
+.loc h3{font-size:clamp(30px,3.4vw,52px)}
+.loc .addr{font-size:19px;margin:16px 0 28px}
+.loc dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 28px;margin:0;font-size:15px;border-top:1px solid var(--line);padding-top:20px}
+.loc dt{color:var(--grey)}
+.loc dd{margin:0}
+.dusk{position:relative;height:clamp(240px,34vw,520px);margin-top:calc(-1 * clamp(60px,8vw,120px));pointer-events:none}
+.dusk svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}
+footer{position:relative;overflow:hidden;background:#07080b;color:var(--paper)}
+.mf{position:relative;width:100%;aspect-ratio:2576/1449;min-height:520px;max-height:100vh}
+.mf::before{content:"";position:absolute;inset:0 0 auto;height:22%;z-index:1;pointer-events:none;background:linear-gradient(to bottom,#07080b,rgba(7,8,11,0))}
+.mf-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.mf::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 38%,rgba(255,248,236,.28) 50%,transparent 62%);background-size:260% 100%;mix-blend-mode:soft-light;-webkit-mask-image:linear-gradient(to bottom,transparent 47%,#000 58%);mask-image:linear-gradient(to bottom,transparent 47%,#000 58%);animation:sunsweep 24s linear infinite}
+@keyframes sunsweep{from{background-position:100% 0}to{background-position:0% 0}}
+.mf-stars{position:absolute;inset:0 0 50% 0;width:100%;height:50%;pointer-events:none}
+.mf-logo{position:absolute;left:50%;top:31%;translate:-50% 0;width:clamp(220px,46%,780px);height:auto;filter:invert(1)}
+.mf-row{position:absolute;left:0;right:0;bottom:0;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 40px;padding-block:56px clamp(18px,3vw,32px);font-size:14px;color:#2f2c29;background:linear-gradient(to top,rgba(228,224,216,.8),rgba(228,224,216,0))}
+@media(max-width:760px){.mf-row{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.mf::after{animation:none;opacity:0}}
+</style>
+<section id="visit" class="pad">
+  <p class="label rise">Visit</p>
+  <h2 class="split">Two cafés on Yonge Street.</h2>
+  <div class="locs" id="locs"></div>
+</section>
+<div class="dusk" id="dusk" aria-hidden="true"><svg id="duskSvg"><defs><linearGradient id="duskRimG" x1="0" x2="1"><stop offset="0" stop-color="#f3ead8" stop-opacity="0"/><stop offset=".5" stop-color="#f3ead8"/><stop offset="1" stop-color="#f3ead8" stop-opacity="0"/></linearGradient><filter id="duskGlow" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="7"/></filter><clipPath id="duskClip"><path id="duskClipP"/></clipPath></defs><path id="duskFill" fill="#07080b"/><g id="duskStars" clip-path="url(#duskClip)" fill="#eeece8"></g><path id="duskHalo" fill="none" stroke="url(#duskRimG)" stroke-width="10" filter="url(#duskGlow)" opacity=".45"/><path id="duskRim" fill="none" stroke="url(#duskRimG)" stroke-width="2" transform="translate(0 1.5)"/></svg></div>
+<footer>
+  <div class="mf">
+    <img class="mf-bg" src="a/moonfoot.webp" srcset="a/moonfoot_s.webp 1400w, a/moonfoot.webp 2576w" sizes="100vw" alt="The surface of the moon under a starry sky" loading="lazy">
+    <canvas class="mf-stars" id="mfStars" aria-hidden="true"></canvas>
+    <img class="mf-logo" src="a/logo.png" alt="Coffee Lunar">
+  <div class="mf-row pad"><span>Lunar day in, day out.</span><span>Concept site. Menu, hours and interior photos are from coffeelunar.com.</span></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+document.getElementById('locs').innerHTML=[
+  ['Rosedale','920 Yonge Street, Toronto','8am – 5pm daily','Paid underground parking; street parking on McMurrich St.'],
+  ['North York','6040 Yonge Street, Toronto','9am – 7pm daily','Shared plaza lot and weekday street parking.']
+].map(([n,a,h,p])=>`<div class="loc rise"><h3>${n}</h3><p class="addr">${a}</p><dl><dt>Hours</dt><dd>${h}</dd><dt>Parking</dt><dd>${p}</dd></dl></div>`).join('');
+
+gsap.registerPlugin(ScrollTrigger,SplitText);
+const EASE='expo.out';            /* = cubic-bezier(.16,1,.3,1), the one entrance curve */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const desktop=matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+/* smooth wheel scrolling on desktop only */
+let lenis=null;
+if(desktop&&!reduce){
+  lenis=new Lenis({lerp:.09});
+  lenis.on('scroll',ScrollTrigger.update);
+  gsap.ticker.add(t=>lenis.raf(t*1000));
+  gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lenis.scrollTo(a.getAttribute('href')==='#top'?0:a.getAttribute('href'),{duration:1.8})}));
+}
+
+/* ---------- Moonrise: crescent → full moon → the film fills the screen ---------- */
+const N=140,FW=1600,FH=900,CREMA={x:.497,y:.505};
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const cut=document.getElementById('cut'),ctx2=cut.getContext('2d'),cup=new Image(),CUP={x:508,y:367};cup.src='a/cupcut.webp';cup.onload=()=>draw();
+const wA=document.getElementById('wA'),wB=document.getElementById('wB'),cue=document.getElementById('cue'),loadEl=document.getElementById('load');
+const frames=new Array(N);let got=0;
+const PAPER='#eeece8';
+function get(i){return new Promise(r=>{const im=new Image();im.onload=()=>{frames[i]=im;got++;loadEl.textContent=got<N?Math.round(got/N*100)+'%':'';r()};im.onerror=r;im.src=`f/${String(i+1).padStart(3,'0')}.webp`})}
+(async()=>{await get(0);draw();const q=[];for(let s=16;s>=1;s>>=1)for(let i=0;i<N;i+=s)if(!q.includes(i))q.push(i);let k=0;const w=async()=>{while(k<q.length){const i=q[k++];if(!frames[i])await get(i)}};await Promise.all([w(),w(),w(),w(),w(),w()]);draw()})();
+const near=i=>{for(let d=0;d<N;d++){if(frames[i-d])return frames[i-d];if(frames[i+d])return frames[i+d]}return null};
+
+let W,H,dpr,R0,portrait;
+function size(){
+  dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;portrait=W/H<.85;
+  cv.width=cut.width=Math.round(W*dpr);cv.height=cut.height=Math.round(H*dpr);
+  R0=portrait?W*.27:Math.min(W,H)*.17;
+  const wh=portrait?W*.105:Math.min(R0*.5,(W*.9-2*R0-80)/11.1);
+  document.documentElement.style.setProperty('--wh',wh+'px');
+  draw();
+}
+const lerp=(a,b,t)=>a+(b-a)*t, clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), seg=(p,a,b)=>clamp((p-a)/(b-a),0,1);
+const ease=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2;
+const S={p:0};
+
+function draw(){
+  if(!W)return;
+  const p=S.p;
+  const wax=ease(seg(p,0,.22)), open=ease(seg(p,.2,.78)), film=seg(p,.26,.94);
+  const cx=W/2,cy=H/2;
+  const R=lerp(R0,Math.hypot(W,H)/2+2,open);
+  /* the film: cover-fit at the end, zoomed onto the crema at the start */
+  const cover=Math.max(W/FW,H/FH);
+  const z=lerp((2*R0)/(FW*.15),cover,open);
+  const ax=lerp(CREMA.x,.5,open), ay=lerp(CREMA.y,.5,open);
+  const fx=cx-ax*FW*z, fy=cy-ay*FH*z;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.fillStyle=PAPER;ctx.fillRect(0,0,W,H);
+  const im=near(Math.round(film*(N-1)));
+  ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.clip();
+  if(im)ctx.drawImage(im,fx,fy,FW*z,FH*z);else{ctx.fillStyle='#6b4a2e';ctx.fill()}
+  /* the bite that makes the crescent slides away to the upper left */
+  if(wax<1){const d=lerp(.46,2.3,wax)*R;ctx.fillStyle=PAPER;ctx.beginPath();ctx.arc(cx-d*.72,cy-d*.7,R*.9,0,Math.PI*2);ctx.fill()}
+  ctx.restore();
+  /* cup and saucer redrawn above the tagline, so "day out" sits behind the saucer */
+  ctx2.setTransform(dpr,0,0,dpr,0,0);ctx2.clearRect(0,0,W,H);
+  if(im&&im===frames[N-1]&&cup.naturalWidth){ctx2.save();ctx2.beginPath();ctx2.arc(cx,cy,R,0,Math.PI*2);ctx2.clip();ctx2.drawImage(cup,fx+CUP.x*z,fy+CUP.y*z,cup.naturalWidth*z,cup.naturalHeight*z);ctx2.restore()}
+  /* the two words part to let the moon through */
+  const part=ease(seg(p,.16,.62)),gap=R0+Math.max(24,R0*.16);
+  if(!portrait){
+    wA.style.transform=`translate(calc(-100% - ${gap}px - ${part*W*.62}px),-50%)`;
+    wB.style.transform=`translate(calc(${gap}px + ${part*W*.62}px),-50%)`;
+  }else{
+    wA.style.transform=`translate(-50%,calc(-100% - ${gap+12}px - ${part*H*.6}px))`;
+    wB.style.transform=`translate(-50%,calc(${gap+12}px + ${part*H*.6}px))`;
+  }
+  cue.style.opacity=1-seg(p,0,.05);
+}
+
+/* ---------- End card: orbit around the cup, headline on the wall ---------- */
+const ringB=document.getElementById('ringB'),ringF=document.getElementById('ringF'),endL=document.getElementById('endL');
+const OR={x:826,y:640,rx:560,ry:190};   /* orbit centred on the saucer, in frame pixels */
+const orbit={t:Math.PI*.35};let ring={cx:0,cy:0,rx:0,ry:0};
+function placeOrb(){
+  const x=ring.cx+ring.rx*Math.cos(orbit.t),y=ring.cy+ring.ry*Math.sin(orbit.t),front=Math.sin(orbit.t)>0;
+  [ringB,ringF].forEach(svg=>{const g=svg.querySelector('.orb');g.setAttribute('transform',`translate(${x-7},${y-7}) scale(.58)`);g.style.visibility=(svg===ringF)===front?'visible':'hidden'});
+}
+function layoutEnd(){
+  const c=Math.max(W/FW,H/FH),fx=W/2-FW*c/2,fy=H/2-FH*c/2;
+  const rx=Math.min(OR.rx*c,W*.47);ring={cx:fx+OR.x*c,cy:fy+OR.y*c,rx,ry:rx*OR.ry/OR.rx};
+  const {cx,cy,ry}=ring;
+  ringB.querySelector('.o').setAttribute('d',`M${cx-rx},${cy}A${rx},${ry} 0 0 1 ${cx+rx},${cy}`);
+  const front=`M${cx-rx},${cy}A${rx},${ry} 0 0 0 ${cx+rx},${cy}`;
+  ringF.querySelector('.o').setAttribute('d',front);ringF.querySelector('#arcF').setAttribute('d',front);
+  placeOrb();
+  /* headline and paragraph sit on the dark wall above the table line */
+  const wallBottom=fy+297*c, top=Math.max(96,(Math.max(fy,0)+wallBottom)/2-endL.offsetHeight/2);
+  endL.style.top=Math.min(top,wallBottom-endL.offsetHeight-12)+'px';
+  if(portrait)endL.style.top='84px';
+}
+addEventListener('resize',layoutEnd);
+
+addEventListener('resize',()=>{size();ScrollTrigger.refresh()});
+size();
+
+/* text: split into masked lines that rise once and stay */
+const splits=[...document.querySelectorAll('.split')].map(el=>SplitText.create(el,{type:'lines',mask:'lines',linesClass:'ln'}));
+layoutEnd();
+if(document.fonts)document.fonts.ready.then(layoutEnd);
+
+/* ---------- About: wrap the manifesto's words so each can fill with ink ---------- */
+const abText=document.getElementById('abText');
+[...abText.childNodes].forEach(n=>{if(n.nodeType===3){const frag=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))frag.append(t);else{const sp=document.createElement('span');sp.className='w';sp.textContent=t;frag.append(sp)}});n.replaceWith(frag)}});
+const abTokens=[...abText.querySelectorAll('.w,.pill')];
+if(reduce)abText.style.color='#151413';
+
+/* ---------- Footer: stars twinkle over the moon while sunlight drifts across it (CSS) ---------- */
+{
+const sc=document.getElementById('mfStars'),sx=sc.getContext('2d');
+let W=0,H=0,dpr=1,st=[],on=false;
+function build(){
+  dpr=Math.min(devicePixelRatio||1,2);W=sc.clientWidth;H=sc.clientHeight;sc.width=W*dpr;sc.height=H*dpr;
+  const r=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(19);
+  st=Array.from({length:Math.round(W/30)},()=>({x:r()*W,y:r()*H*.92,s:.7+r()*1.3,w:.6+r()*1.8,o:r()*6.28}));
+}
+function draw(t){
+  sx.setTransform(dpr,0,0,dpr,0,0);sx.clearRect(0,0,W,H);sx.fillStyle='#eeece8';
+  for(const s of st){sx.globalAlpha=Math.max(0,Math.sin(t*s.w+s.o))**3*.85;sx.beginPath();sx.arc(s.x,s.y,s.s,0,7);sx.fill()}
+}
+function loop(now){if(!on)return;draw(now/1000);requestAnimationFrame(loop)}
+build();
+addEventListener('resize',()=>{build();if(!on)draw(0)});
+if(!reduce)new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting;if(on&&!was)requestAnimationFrame(loop)}).observe(sc);
+}
+
+/* ---------- Nightfall: the dark footer rises over the page like a planet's horizon, its edge catching the light ---------- */
+{
+const box=document.getElementById('dusk'),svg=document.getElementById('duskSvg'),gS=document.getElementById('duskStars');
+const fill=document.getElementById('duskFill'),clipP=document.getElementById('duskClipP'),rim=document.getElementById('duskRim'),halo=document.getElementById('duskHalo');
+let W=0,H=0,P=reduce?1:0;
+function size(){
+  W=box.clientWidth;H=box.clientHeight;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const r=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(23);
+  gS.innerHTML=Array.from({length:Math.round(W/28)},()=>`<circle cx="${(r()*W).toFixed(1)}" cy="${(r()*H).toFixed(1)}" r="${(.5+r()*1.1).toFixed(2)}" opacity="${(.25+r()*.6).toFixed(2)}"/>`).join('');
+  shape(P);
+}
+function shape(p){
+  P=p;
+  const e=1-(1-p)**2.2;                          /* rises quickly, then slows as it settles */
+  const R=W*(.5+1.7*e*e),peak=H*(1-e)+2,cy=peak+R; /* a round planet top that flattens into a wide horizon */
+  let arc='';for(let i=0;i<=72;i++){const x=-20+(W+40)*i/72,dx=x-W/2,y=dx*dx<R*R?Math.min(H+2,cy-Math.sqrt(R*R-dx*dx)):H+2;arc+=(i?'L':'M')+x.toFixed(1)+','+y.toFixed(1)}
+  const d=`${arc}L${W+20},${H+2}L-20,${H+2}Z`;
+  fill.setAttribute('d',d);clipP.setAttribute('d',d);rim.setAttribute('d',arc);halo.setAttribute('d',arc);
+  rim.setAttribute('opacity',Math.min(1,p*3).toFixed(3));
+  gS.setAttribute('opacity',Math.max(0,(p-.35)/.65).toFixed(3));
+}
+size();addEventListener('resize',size);
+if(!reduce)ScrollTrigger.create({trigger:box,start:'top bottom',end:'bottom 55%',scrub:1,onUpdate:s=>shape(s.progress)});
+}
+
+/* ---------- Food: a menu list beside a moon that holds the dish in focus ---------- */
+const FOOD=[
+  ['oats','Blueberry Overnight Oats','$6','Oats, chia seeds, cinnamon, housemade blueberry compote and oat milk, soaked overnight. Served with sliced almonds. 10oz.','Light food',''],
+  ['granola','Blueberry Granola Yogurt','$7','Plain 2% yogurt and housemade blueberry compote, served with granola. 10oz.','Light food',''],
+  ['eggtato','Mashed Egg-tato Sandwich','$10','White bread, egg, potato, corn, parsley, lemon juice, mayo, salt and black pepper.','Sandwich',''],
+  ['avocado','Avocado Sandwich','$10','White bread, guacamole, ricotta, grape tomato, black pepper, parsley and balsamic glaze.','Sandwich',''],
+  ['jambon','Jambon Sandwich','$12','Butter croissant, jambon, Havarti cheese, grape tomato, arugula and roasted sesame dressing.','Sandwich','North York only'],
+  ['chocowalnut','Choco Walnut Cookie','$4','Egg, butter, flour, sugar, milk chocolate chips and walnuts.','Housemade pastry',''],
+  ['matchacookie','White Choco Matcha Cookie','$4','Egg, butter, flour, sugar, white chocolate chips, walnuts and ceremonial matcha.','Housemade pastry',''],
+  ['darkcoco','Dark Coco Peanut Butter Cookie','$4','Egg, butter, flour, sugar, peanut butter chips and cocoa powder.','Housemade pastry',''],
+  ['basque','Basque Cheesecake','$10','Whipping cream, egg, sugar and cream cheese. 10oz.','Dessert',''],
+  ['tiramisu','Classic Tiramisu','$7 · $12','Egg, mascarpone, sugar, ladyfingers, espresso and cocoa. Small for 1–2, large for 2–3.','Dessert','']
+];
+/* cookies are small, so they sit smaller in the moon; everything else fills it */
+const FDW={chocowalnut:'52%',matchacookie:'52%',darkcoco:'52%',granola:'60%',oats:'60%'};
+const fdList=document.getElementById('fdList'),fdMoon=document.getElementById('fdMoon'),fdTag=document.getElementById('fdTag'),fdMark=document.getElementById('fdMark');
+fdList.insertAdjacentHTML('beforeend',FOOD.map(([k,n,p,d],i)=>`<li class="fd-row" data-i="${i}"><h3>${n}</h3><span class="pr">${p}</span><div class="more"><div><p>${d}</p></div></div></li>`).join(''));
+const fdRows=[...fdList.querySelectorAll('.fd-row')];
+FOOD.forEach(([k])=>{const im=new Image();im.src=`a/food/${k}.webp`});   /* warm the cache so swaps are instant */
+let fdAt=-1,fdImg=null;
+function fdShow(i){
+  if(i===fdAt)return;const dir=i>fdAt?1:-1,first=fdAt<0;fdAt=i;
+  const [k,n,,, cat,note]=FOOD[i];
+  fdRows.forEach((r,j)=>r.classList.toggle('on',j===i));
+  fdTag.innerHTML=`<span>${cat}</span>${note?`<span class="alt">${note}</span>`:''}`;
+  const im=new Image();im.src=`a/food/${k}.webp`;im.alt=n;im.style.setProperty('--fw',FDW[k]||'78%');fdMoon.append(im);
+  if(first||reduce){if(fdImg)fdImg.remove();fdImg=im}
+  else{
+    const old=fdImg;fdImg=im;
+    [...fdMoon.children].forEach(c=>{if(c!==old&&c!==im){gsap.killTweensOf(c);c.remove()}});   /* fast scrolling: drop dishes still in flight */
+    gsap.fromTo(im,{yPercent:dir*120},{yPercent:0,duration:1.2,ease:EASE,clearProps:'transform'});
+    if(old)gsap.to(old,{yPercent:-dir*120,duration:.6,ease:'power2.in',onComplete:()=>old.remove()});
+  }
+  requestAnimationFrame(fdMarkMove);
+}
+/* the crescent marker follows the open row once it has finished opening */
+function fdMarkMove(){const r=fdRows[fdAt];if(r){const h=r.querySelector('h3');fdMark.style.transform=`translate(0,${h.offsetTop+h.offsetHeight/2-9}px)`}}
+fdRows.forEach(r=>r.addEventListener('transitionend',e=>{if(e.propertyName==='grid-template-rows')fdMarkMove()}));
+const fdST=ScrollTrigger.create({trigger:'#food',start:'top top',end:'bottom bottom',
+  snap:{snapTo:1/(FOOD.length-1),inertia:false,duration:{min:.3,max:.9},ease:EASE,delay:.08},
+  onUpdate:s=>fdShow(Math.round(s.progress*(FOOD.length-1)))});
+fdRows.forEach((r,i)=>r.addEventListener('click',()=>{const y=fdST.start+(fdST.end-fdST.start)*i/(FOOD.length-1);lenis?lenis.scrollTo(y,{duration:1.2}):scrollTo({top:y,behavior:'smooth'})}));
+fdShow(0);
+addEventListener('resize',fdMarkMove);
+
+/* ---------- Phases: the signature drinks on a wheel, turned by scrolling ---------- */
+const DR=[
+  ['cream','Cream Drop','Double espresso with house brown-sugar syrup, under silky cream sweetened with condensed milk and a dusting of cacao.','Served hot or cold'],
+  ['matcha','Matcha Drop','Matcha with house vanilla-bean syrup, topped with silky cream and dried cornflower petals.','Served hot or cold'],
+  ['vanilla','Vanilla Drop Latte','Double espresso over chilled milk and house vanilla-bean syrup, under silky cream and turbinado sugar.','Served cold only'],
+  ['ube','Ube Oat Latte','House-blended ube concentrate with oat milk. Contains lactose.','Served hot or cold'],
+  ['tomjiho','Tomjiho','House tomato-lime syrup with a hint of mint, over sparkling water and ice, with a dried lime round.','Served cold only'],
+  ['cascara','Cascara Tonic','House cascara (dried coffee-cherry skin) syrup over sparkling water and ice, with a dried lemon round.','Served cold only']
+];
+const wheel=document.getElementById('wheel'),spText=document.getElementById('spText'),spNum=document.getElementById('spNum'),phase=document.getElementById('phase'),sp=document.querySelector('.sp');
+wheel.innerHTML=DR.map(([k,n])=>`<div class="sp-item"><img src="a/d/${k}.webp" alt="${n}" loading="lazy"></div>`).join('');
+/* each drink's own colours, mixed into the halo behind its frosted name */
+const HALO={cream:['#8a5a3c','#efe4d2'],matcha:['#8fbf3a','#f2efe2'],vanilla:['#f0e2bd','#b88a52'],ube:['#8b5bb5','#c9a6e0'],tomjiho:['#e2463a','#b8d468'],cascara:['#f0912e','#c4281c']};
+const spName=document.getElementById('spName');
+const items=[...wheel.children];
+const WH={f:0};let active=-1;
+function turn(){
+  const w=sp.clientWidth,h=sp.clientHeight,small=w<760;
+  const iw=Math.min(small?w*.5:w*.2,h*.34);sp.style.setProperty('--iw',iw+'px');
+  const R=small?w*1.5:Math.max(w*.95,900),step=small?.36:.38;   /* wheel radius, radians between drinks */
+  const cx=w/2,cy=h*(small?.42:.44);
+  items.forEach((el,i)=>{
+    const d=i-WH.f,a=d*step,ad=Math.abs(d);
+    const x=cx+R*Math.sin(a),y=cy+R*(1-Math.cos(a));
+    const sc=ad<1?lerp(1.25,.95,ad):lerp(.95,.8,Math.min(ad-1,1));
+    el.style.transform=`translate(${x-iw/2}px,${y-el.offsetHeight/2}px) rotate(${a}rad) scale(${sc})`;
+    el.style.visibility=ad>2.6?'hidden':'visible';
+  });
+  const now=Math.round(WH.f);
+  /* the name shows only while a drink sits in the centre, over the front of its glass */
+  const on=clamp(1-Math.abs(WH.f-now)*4,0,1);
+  if(spName.dataset.k!==DR[now][0]){const [k,n]=DR[now],[c1,c2]=HALO[k];spName.dataset.k=k;spName.firstChild.textContent=n;spName.style.setProperty('--halo',`linear-gradient(100deg,${c1},${c2},${c1},${c2})`)}
+  spName.style.opacity=on;
+  const glassTop=cy-items[now].offsetHeight*1.25/2;   /* the centre drink is drawn at 1.25x */
+  spName.style.transform=`translate(${cx-spName.offsetWidth/2}px,${glassTop-spName.offsetHeight-6+(1-on)*12}px) scale(${.94+.06*on})`;
+  if(now!==active){
+    const first=active<0;active=now;
+    const [,,desc,serve]=DR[now];
+    spNum.textContent=String(now+1).padStart(2,'0')+' / '+String(DR.length).padStart(2,'0');
+    phase.setAttribute('cx',12-now/(DR.length-1)*21);   /* the moon waxes from new to full */
+    if(first||reduce){spText.children[0].textContent=desc;spText.children[1].textContent=serve}
+    else gsap.timeline().to(spText,{yPercent:-60,opacity:0,duration:.3,ease:'power2.in'}).add(()=>{spText.children[0].textContent=desc;spText.children[1].textContent=serve}).fromTo(spText,{yPercent:60,opacity:0},{yPercent:0,opacity:1,duration:.6,ease:EASE});
+  }
+}
+gsap.to(WH,{f:DR.length-1,ease:'none',onUpdate:turn,scrollTrigger:{trigger:'#menu',start:'top top',end:'bottom bottom',scrub:desktop?1:.5,snap:{snapTo:1/(DR.length-1),inertia:false,duration:{min:.3,max:.9},ease:EASE,delay:.08}}});
+addEventListener('resize',turn);
+items.forEach(el=>el.querySelector('img').addEventListener('load',turn));
+turn();
+
+/* nav: the link for the section on screen is marked as selected */
+const navLinks={top:document.querySelector('nav a[href="#top"]'),menu:document.querySelector('nav a[href="#menu"]'),space:document.querySelector('nav a[href="#space"]'),visit:document.querySelector('nav a[href="#visit"]')};
+function setNav(k){Object.entries(navLinks).forEach(([n,a])=>{if(!a)return;a.classList.toggle('on',n===k);if(n===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+[['top','#moonrise','#about'],['menu','#menu','#food'],['space','#space','#space'],['visit','#visit','footer']].forEach(([k,t,e])=>ScrollTrigger.create({trigger:t,endTrigger:e,start:'top 50%',end:'bottom 50%',onToggle:s=>{if(s.isActive)setNav(k)}}));
+setNav('top');
+
+ScrollTrigger.create({trigger:'#moonrise',start:()=>'top+='+(document.getElementById('moonrise').offsetHeight-innerHeight*1.12)+' top',end:'max',toggleClass:{targets:'nav',className:'glass'},invalidateOnRefresh:true});
+
+if(reduce){
+  S.p=1;draw();
+}else{
+  gsap.to(S,{p:1,ease:'none',onUpdate:draw,scrollTrigger:{trigger:'#moonrise',start:'top top',end:'bottom bottom',scrub:desktop?1.2:.6}});
+
+  /* end card: lines rise, the orbit draws itself, then the little moon starts its slow loop */
+  const endLines=[...endL.querySelectorAll('.ln')];
+  const orbitLoop=gsap.to(orbit,{t:'+='+Math.PI*2,duration:32,ease:'none',repeat:-1,paused:true,onUpdate:placeOrb});
+  const endTl=gsap.timeline({paused:true,onStart:()=>orbitLoop.play()})
+    .fromTo(endLines,{yPercent:110},{yPercent:0,duration:1.2,ease:EASE,stagger:.08})
+    .fromTo('.ring path.o',{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:1.8,ease:EASE},.2)
+    .fromTo('.ring text,.ring .orb',{opacity:0},{opacity:1,duration:.6,ease:'none'},1.1);
+  ScrollTrigger.create({trigger:'#moonrise',start:()=>'top+='+(document.getElementById('moonrise').offsetHeight-innerHeight*1.12)+' top',
+    onEnter:()=>{endL.classList.add('on');endTl.timeScale(1).play()},
+    onLeaveBack:()=>{endL.classList.remove('on');orbitLoop.pause();endTl.timeScale(2.4).reverse()},invalidateOnRefresh:true});
+
+  document.querySelectorAll('.split').forEach(el=>{
+    if(el.closest('.stage'))return;
+    gsap.from(el.querySelectorAll('.ln'),{yPercent:110,duration:1.2,ease:EASE,stagger:.08,scrollTrigger:{trigger:el,start:'top 86%'}});
+  });
+  gsap.utils.toArray('.rise').forEach(el=>gsap.from(el,{y:24,opacity:0,duration:1.2,ease:EASE,scrollTrigger:{trigger:el,start:'top 90%'}}));
+  gsap.utils.toArray('.reveal').forEach(el=>gsap.fromTo(el,{clipPath:'inset(100% 0% 0% 0%)',scale:1.12},{clipPath:'inset(0% 0% 0% 0%)',scale:1,duration:1.2,ease:EASE,scrollTrigger:{trigger:el,start:'top 88%'}}));
+
+  /* About: words fill with ink as you read, and each photo opens in its place in the sentence */
+  const abTl=gsap.timeline({scrollTrigger:{trigger:abText,start:'top 78%',end:'bottom 42%',scrub:desktop?1:.5}});
+  abTokens.forEach((el,i)=>{
+    if(el.classList.contains('w'))abTl.to(el,{color:'#151413',duration:1,ease:'none'},i*.6);
+    else if(el.classList.contains('moon'))abTl.fromTo(el,{scale:0,rotate:-90},{scale:1,rotate:0,duration:1.4,ease:'power2.out'},i*.6);
+    else{if(el.classList.contains('drink'))abTl.fromTo(el,{backgroundColor:'rgba(255,255,255,0)'},{backgroundColor:'rgba(255,255,255,1)',duration:1,ease:'none'},i*.6);
+      abTl.fromTo(el.querySelector('img'),{scale:0,y:'.3em'},{scale:1,y:0,transformOrigin:'50% 100%',duration:1.4,ease:'power2.out'},i*.6);}
+  });
+  /* By the numbers: the line draws, then each icon, number and label in turn */
+  const stats=[...document.querySelectorAll('.stat')];
+  const nums=stats.map(st=>st.querySelector('b'));
+  nums.forEach(b=>b.textContent='0');
+  const statTl=gsap.timeline({paused:true}).fromTo('.ab-line line',{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:1.8,ease:EASE});
+  stats.forEach((st,i)=>{
+    const at=.3+i*.55,b=nums[i],o={v:0};
+    statTl.fromTo(st.querySelector('.ic'),{scale:.4,opacity:0},{scale:1,opacity:1,duration:.6,ease:EASE},at)
+          .fromTo(st.querySelector('.ic path'),{strokeDasharray:80,strokeDashoffset:80},{strokeDashoffset:0,duration:1.2,ease:EASE},at)
+          .to(o,{v:+b.dataset.n,duration:.9,ease:'power3.out',onUpdate:()=>b.textContent=Math.round(o.v)},at+.15)
+          .fromTo(st.querySelectorAll('span,small'),{y:12,opacity:0},{y:0,opacity:1,duration:.6,ease:EASE,stagger:.08},at+.3);
+  });
+  ScrollTrigger.create({trigger:'#abStats',start:'top 82%',once:true,onEnter:()=>statTl.play()});
+}
+}
+</script>
+</body>
+</html>
